@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Portal — DAEG PURE{% endblock %}
+{% block content %}
+  <h1>API Key Portal</h1>
+  <p class="lead">
+    Generate a Trial API key against <code>{{ api_url }}</code>. Trial keys
+    get 1,000 calls/day and the basic pipeline (no Fisher / MetaTuner).
+  </p>
+
+  <form class="portal-form" id="key-form">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+    <label for="tier">Tier</label>
+    <select id="tier" name="tier">
+      <option value="trial" selected>Trial</option>
+      <option value="premium">Premium</option>
+    </select>
+
+    <button type="submit">Generate API key</button>
+  </form>
+
+  <h2>Response</h2>
+  <pre id="portal-output">No request sent yet.</pre>
+
+  <script>
+    const apiUrl = {{ api_url|tojson }};
+    const form   = document.getElementById("key-form");
+    const out    = document.getElementById("portal-output");
+
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const email = document.getElementById("email").value;
+      const tier  = document.getElementById("tier").value;
+      out.textContent = "Requesting…";
+      try {
+        const resp = await fetch(apiUrl + "/auth/keys", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, tier }),
+        });
+        const data = await resp.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "Request failed: " + err;
+      }
+    });
+  </script>
+{% endblock %}

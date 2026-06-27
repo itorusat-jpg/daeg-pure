@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Philosophy — DAEG PURE{% endblock %}
+{% block content %}
+  <h1>Philosophy</h1>
+  <p class="lead">
+    DAEG is bio-mimetic, not biologically literal: it borrows structural
+    principles from living memory systems — golden-ratio growth, dwell-time
+    hysteresis, consolidation — and expresses them as auditable arithmetic.
+  </p>
+
+  <h2>Interpretability over leaderboard chasing</h2>
+  <p>
+    Adaptive optimizers like Adam compress training dynamics into per-parameter
+    moment estimates that are hard to inspect. DAEG instead exposes a small set
+    of scalar signals — cognitive state, auto-λ, γ-step, balance factor — that
+    a human can read and reason about at every step.
+  </p>
+
+  <h2>The golden ratio as a stability anchor</h2>
+  <p>
+    φ ≈ 1.618 recurs throughout the pipeline: as a clip bound [−φ, φ], as a
+    growth law for living memory, and as the scaling factor for Fisher-protected
+    rubber damping. Using one constant throughout keeps the system's dynamic
+    range predictable instead of accumulating disparate magic numbers.
+  </p>
+
+  <h2>Ten cognitive states</h2>
+  <p>
+    Rather than a single global learning-rate schedule, DAEG tracks which of
+    ten qualitative regimes — from INIT to BALANCE — the training signal
+    currently resembles, and scales the gradient accordingly. A minimum
+    dwell-time of two steps (R6) prevents state from flickering between
+    nearly-equidistant regimes.
+  </p>
+
+  <h2>Designed for SGD, not against it</h2>
+  <p>
+    DAEG does not replace the base optimizer's update rule; it modulates the
+    gradient before SGD ever sees it. This keeps DAEG composable with any
+    existing training loop and avoids re-deriving Adam-style second-moment
+    bookkeeping inside the library.
+  </p>
+{% endblock %}

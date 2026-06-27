@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DAEG Observatory{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="brand">DAEG<span class="phi">φ</span> PURE</div>
+    <nav class="site">
+      <a href="/">Home</a>
+      <a href="/philosophy">Philosophy</a>
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/telemetry">Telemetry</a>
+      <a href="/portal">Portal</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site">
+    DAEG PURE — interpretable gradient stabiliser. φ = 1.61803398875…
+  </footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Telemetry — DAEG PURE{% endblock %}
+{% block content %}
+  <h1>Live Telemetry</h1>
+  <p class="lead">
+    Polls the DAEG PURE API's <code>/health</code> endpoint at
+    <code>{{ api_url }}</code> every five seconds.
+  </p>
+
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="value" id="tele-status">—</div>
+      <div class="label">API status</div>
+    </div>
+    <div class="metric-card">
+      <div class="value" id="tele-sessions">—</div>
+      <div class="label">active sessions</div>
+    </div>
+    <div class="metric-card">
+      <div class="value" id="tele-version">—</div>
+      <div class="label">API version</div>
+    </div>
+  </div>
+
+  <h2>Raw response</h2>
+  <pre id="telemetry-output">Connecting…</pre>
+
+  <script>
+    const apiUrl = {{ api_url|tojson }};
+
+    async function pollHealth() {
+      const out = document.getElementById("telemetry-output");
+      try {
+        const resp = await fetch(apiUrl + "/health");
+        const data = await resp.json();
+        document.getElementById("tele-status").textContent   = data.status || "—";
+        document.getElementById("tele-sessions").textContent = data.active_sessions ?? "—";
+        document.getElementById("tele-version").textContent  = data.version || "—";
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "Could not reach API: " + err;
+      }
+    }
+
+    pollHealth();
+    setInterval(pollHealth, 5000);
+  </script>
+{% endblock %}
