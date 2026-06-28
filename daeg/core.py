@@ -18,6 +18,7 @@ from daeg.oscillators import PhiOscillator
 from daeg.logic import PhiLogic
 from daeg.fisher import FisherMemory, ConsolidationState
 from daeg.meta_tuner import MetaAutoTuner
+from daeg.continuum import Continuum
 
 
 class DAEGOptimizer:
@@ -102,6 +103,9 @@ class DAEGOptimizer:
             init_lambda_r=self.lam_r,
             min_dwell=3,
         )
+        self.continuum = Continuum()
+        self.alpha = self.continuum.alpha
+        self.beta  = self.continuum.beta
 
         # ── Step counters & history ───────────────────────────────────────────
         total_steps         = int(tr.get('total_steps', 0))
@@ -269,6 +273,9 @@ class DAEGOptimizer:
         conf  = float(self.metrics.get_bayesian_confidence(probs, grad_norm))
         delta = self.delta_max * (1.0 - conf)
 
+        # ── 6b. Continuum (active/passive balance) ───────────────────────────
+        self.alpha, self.beta = self.continuum.update(A=grad_norm, I=conf)
+
         # ── 7. Living Memory Balance (R1 capped) ─────────────────────────────
         self.memory.update_growth()
         balance = self.memory.calculate_balance(conf)
@@ -284,6 +291,9 @@ class DAEGOptimizer:
         g_delta   = 2.0 / (1.0 + np.exp(-3.0 * d_norm)) - 1.0
         g_meta    = g_delta * (1.0 + eta_eff * (m_t_r - 0.5))
         g_total   = g_meta * (1.0 + balance)
+
+        # ── 8b. Continuum modulation (active/passive balance scales gradient) ─
+        g_total   = g_total * (0.5 + self.continuum.alpha)
 
         # ── 9. Anti-Vanishing Guard ───────────────────────────────────────────
         raw_gn = torch.norm(gradient).item()
