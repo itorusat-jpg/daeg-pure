@@ -74,6 +74,25 @@ python benchmarks/scale_benchmark.py      # DAEGOptimizer vs FastDAEGEngine thro
 python benchmarks/run_all.py              # all three, results/ output
 ```
 
+### Results (from `results/noise_benchmark.csv`)
+
+Digits dataset, label noise sweep, SGD baseline vs DAEG (default config) vs
+DAEG (master/tuned config):
+
+| Noise | SGD acc | DAEG_DEFAULT acc | DAEG_MASTER acc | SGD grad_std | DAEG_MASTER grad_std |
+|---|---|---|---|---|---|
+| 0.0 | 0.367 | 0.662 | 0.667 | 0.111 | 0.188 |
+| 0.1 | 0.364 | 0.602 | 0.611 | 0.110 | 0.167 |
+| 0.2 | 0.371 | 0.653 | 0.667 | 0.111 | 0.153 |
+| 0.3 | 0.320 | 0.542 | 0.556 | 0.105 | 0.126 |
+| 0.4 | 0.347 | 0.469 | 0.473 | 0.122 | 0.151 |
+| 0.5 | 0.289 | 0.480 | 0.509 | 0.107 | 0.120 |
+
+DAEG consistently outperforms plain SGD on accuracy across all noise levels
+on this dataset; see `results/noise_benchmark.csv` for the full sweep
+(noise up to 0.6) and `results/noise_with_continuum_active.csv` for the
+Continuum-enabled variant.
+
 ## API server
 
 ```bash
