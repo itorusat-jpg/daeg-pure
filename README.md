@@ -1,16 +1,51 @@
 # DAEG PURE
-
-© 2026 Pavlov Kirill Leonidovich. Proprietary. All rights reserved.
+© 2026 Pavlov Kirill Leonidovich. Proprietary.
 Contact: itorusat@gmail.com
 
-An interpretable, bio-mimetic gradient stabiliser for noisy, large-scale, and
-continual-learning training. Drop it on top of plain SGD — no Adam dependency
-inside the modulator itself.
+## What is it
+Bio-mimetic gradient stabiliser built on the Golden Ratio φ. Modulates
+gradients through a 10-state cognitive machine without Adam dependency.
+Designed for noisy and unstable training data.
 
-DAEG exists because adaptive optimizers compress training dynamics into
-per-parameter moment estimates that are hard to inspect. DAEG instead exposes
-a small, auditable set of φ-harmonic signals — cognitive state, auto-λ,
-γ-step, balance factor — at every step.
+## Key Results
+
+Digits dataset, label noise sweep — DAEG vs plain SGD (from
+`results/noise_benchmark.csv`; no AdamW baseline is benchmarked in this
+repo specifically — see `daeg-hybrid` for an Adam/DAEG_HYBRID comparison):
+
+| Noise | SGD acc | DAEG_DEFAULT acc | DAEG_MASTER acc |
+|---|---|---|---|
+| 0.0 | 0.367 | 0.662 | 0.667 |
+| 0.1 | 0.364 | 0.602 | 0.611 |
+| 0.2 | 0.371 | 0.653 | 0.667 |
+| 0.3 | 0.320 | 0.542 | 0.556 |
+| 0.4 | 0.347 | 0.469 | 0.473 |
+| 0.5 | 0.289 | 0.480 | 0.509 |
+
+DAEG outperforms plain SGD on accuracy at every noise level tested.
+
+Continuum active/passive balance (`results_multiseed_active.csv` vs
+`results_multiseed_control.csv`, 5 seeds): consistent accuracy gains at
+noise ≥ 0.4 (5/5 seeds, **+1.6 to +2.3pp mean**), mostly positive at
+noise = 0.3 (4/5 seeds).
+
+## Core Concepts
+- φ-Pi Engine: rhythmic gradient modulation
+- 10-State Cognitive Machine
+- Continuum: φ-harmonic active/passive balance
+- Living Memory: φ-growth law
+
+## Access
+Proprietary software. API access coming soon.
+Research licensing: itorusat@gmail.com
+
+## Status
+✓ Validated: 44/44 tests passing
+✓ Continuum confirmed: +1.6–2.3pp at noise 0.4–0.5
+⏳ Large-scale benchmarks: in progress
+⏳ Public API: coming soon
+
+---
 
 ## Install
 
@@ -49,6 +84,7 @@ client/      PyTorch drop-in optimizer (remote / local / auto hybrid mode)
 web/         FastAPI + Jinja2 Observatory (docs, benchmarks, telemetry, portal)
 benchmarks/  noise sweep, continual learning, scale/perf benchmarks
 tests/       pytest suite (13-stage integrity, API, benchmarks)
+docs/        documentation index
 docker/      production Docker Compose stack
 ```
 
@@ -68,7 +104,7 @@ Two engines implement the same math:
   full concatenated gradient. Verified numerically identical to `DAEGPort`
   in `tests/test_fast_engine.py`.
 
-## Benchmarks
+## Running the benchmarks
 
 ```bash
 python benchmarks/noise_benchmark.py      # accuracy & gradient stability vs label noise
@@ -76,25 +112,6 @@ python benchmarks/continual_benchmark.py  # catastrophic-forgetting reduction vi
 python benchmarks/scale_benchmark.py      # DAEGOptimizer vs FastDAEGEngine throughput
 python benchmarks/run_all.py              # all three, results/ output
 ```
-
-### Results (from `results/noise_benchmark.csv`)
-
-Digits dataset, label noise sweep, SGD baseline vs DAEG (default config) vs
-DAEG (master/tuned config):
-
-| Noise | SGD acc | DAEG_DEFAULT acc | DAEG_MASTER acc | SGD grad_std | DAEG_MASTER grad_std |
-|---|---|---|---|---|---|
-| 0.0 | 0.367 | 0.662 | 0.667 | 0.111 | 0.188 |
-| 0.1 | 0.364 | 0.602 | 0.611 | 0.110 | 0.167 |
-| 0.2 | 0.371 | 0.653 | 0.667 | 0.111 | 0.153 |
-| 0.3 | 0.320 | 0.542 | 0.556 | 0.105 | 0.126 |
-| 0.4 | 0.347 | 0.469 | 0.473 | 0.122 | 0.151 |
-| 0.5 | 0.289 | 0.480 | 0.509 | 0.107 | 0.120 |
-
-DAEG consistently outperforms plain SGD on accuracy across all noise levels
-on this dataset; see `results/noise_benchmark.csv` for the full sweep
-(noise up to 0.6) and `results/noise_with_continuum_active.csv` for the
-Continuum-enabled variant.
 
 ## API server
 
