@@ -1,5 +1,6 @@
 # DAEG PURE
-© 2026 Pavlov Kirill Leonidovich. Proprietary.
+© 2026 Pavlov Kirill Leonidovich.
+Proprietary. All rights reserved.
 Contact: itorusat@gmail.com
 
 ## What is it
@@ -29,23 +30,32 @@ Continuum active/passive balance (`results_multiseed_active.csv` vs
 noise ≥ 0.4 (5/5 seeds, **+1.6 to +2.3pp mean**), mostly positive at
 noise = 0.3 (4/5 seeds).
 
+## Access
+This software is proprietary.
+Access is provided via API and licensing agreements.
+For access and pricing: itorusat@gmail.com
+
+## Status
+Current status: Private beta / Benchmarking phase
+Public API: Coming soon
+PyPI package: Coming soon
+
+✓ Validated: 44/44 tests passing
+✓ Continuum confirmed: +1.6–2.3pp at noise 0.4–0.5
+⏳ Large-scale benchmarks: in progress
+
+## License
+Copyright (c) 2026 Pavlov Kirill Leonidovich
+All rights reserved. Proprietary software.
+See LICENSE file for details.
+
+---
+
 ## Core Concepts
 - φ-Pi Engine: rhythmic gradient modulation
 - 10-State Cognitive Machine
 - Continuum: φ-harmonic active/passive balance
 - Living Memory: φ-growth law
-
-## Access
-Proprietary software. API access coming soon.
-Research licensing: itorusat@gmail.com
-
-## Status
-✓ Validated: 44/44 tests passing
-✓ Continuum confirmed: +1.6–2.3pp at noise 0.4–0.5
-⏳ Large-scale benchmarks: in progress
-⏳ Public API: coming soon
-
----
 
 ## Install
 
@@ -115,12 +125,11 @@ python benchmarks/run_all.py              # all three, results/ output
 
 ## API server
 
-```bash
-docker compose -f docker/docker-compose.yml up -d
-curl http://localhost:8000/health    # {"status": "ok"}
-curl http://localhost:8000/ready     # {"status": "ready"}
-curl http://localhost:8080/          # Observatory UI
-```
+The REST API and Observatory dashboard can be self-hosted via Docker
+Compose (`docker compose -f docker/docker-compose.yml up -d`).
+
+API endpoint will be available upon release.
+Contact itorusat@gmail.com for early access.
 
 ## Testing
 

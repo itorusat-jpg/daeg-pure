@@ -35,9 +35,9 @@ class Settings:
     SESSION_TTL_SECONDS: int     = 3_600        # 1 hour idle expiry
     MAX_SESSIONS_PER_KEY: int    = 5
 
-    # CORS — tighten in production
+    # CORS — tighten in production; override via ALLOWED_ORIGINS env var
     ALLOWED_ORIGINS: list[str]   = os.getenv(
-        "ALLOWED_ORIGINS", "http://localhost:8080,http://localhost:3000"
+        "ALLOWED_ORIGINS", "https://your-deployment-url"
     ).split(",")
 
 
