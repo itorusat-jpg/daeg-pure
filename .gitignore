@@ -5,7 +5,8 @@ __pycache__/
 .pytest_cache/
 .coverage
 *.db
-results/
+results/*
+!results/*.csv
 .venv/
 *.egg-info/
 build/

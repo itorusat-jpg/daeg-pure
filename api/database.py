@@ -27,13 +27,12 @@ settings = get_settings()
 
 # ── Engine ────────────────────────────────────────────────────────────────────
 
-engine = create_async_engine(
-    settings.DATABASE_URL,
-    echo=settings.DEBUG,
-    pool_pre_ping=True,
-    pool_size=10,
-    max_overflow=20,
-)
+_engine_kwargs = {"echo": settings.DEBUG, "pool_pre_ping": True}
+if not settings.DATABASE_URL.startswith("sqlite"):
+    # SQLite's aiosqlite dialect uses NullPool and rejects pool_size/max_overflow.
+    _engine_kwargs.update(pool_size=10, max_overflow=20)
+
+engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
 
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,
