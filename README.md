@@ -1,5 +1,8 @@
 # DAEG PURE
 
+© 2026 Pavlov Kirill Leonidovich. Proprietary. All rights reserved.
+Contact: itorusat@gmail.com
+
 An interpretable, bio-mimetic gradient stabiliser for noisy, large-scale, and
 continual-learning training. Drop it on top of plain SGD — no Adam dependency
 inside the modulator itself.
