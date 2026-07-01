@@ -1,6 +1,0 @@
-# requirements/client.txt — DAEG PURE client library dependencies
-# Install in the user's training environment alongside PyTorch.
-
-torch>=2.0.0
-numpy>=1.24.0
-requests>=2.31.0
